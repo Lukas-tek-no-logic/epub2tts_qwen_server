@@ -1,0 +1,6 @@
+flask>=2.0.0
+gunicorn>=21.0.0
+qwen-tts
+soundfile
+numpy
+torch
