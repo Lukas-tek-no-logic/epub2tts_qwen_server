@@ -1,6 +1,6 @@
-# Qwen3-TTS Server
+# epub2tts_qwen_server
 
-A REST API server for Qwen3-TTS text-to-speech synthesis. Designed to run on a GPU server and provide TTS services to clients like epub2tts.
+A REST API server for Qwen3-TTS text-to-speech synthesis. Designed to run on a GPU server and provide TTS services to epub2tts.
 
 ## Requirements
 
@@ -12,7 +12,7 @@ A REST API server for Qwen3-TTS text-to-speech synthesis. Designed to run on a G
 
 ```bash
 # Clone or copy this directory to your GPU server
-cd qwen3-tts-server
+cd epub2tts_qwen_server
 
 # Create virtual environment
 python -m venv venv
@@ -172,22 +172,22 @@ epub2tts mybook.epub --engine qwen3 \
 
 ## Running as a Service (systemd)
 
-Create `/etc/systemd/system/qwen3-tts.service`:
+Create `/etc/systemd/system/epub2tts-qwen.service`:
 
 ```ini
 [Unit]
-Description=Qwen3-TTS Server
+Description=epub2tts_qwen_server
 After=network.target
 
 [Service]
 Type=simple
 User=your_user
-WorkingDirectory=/path/to/qwen3-tts-server
-Environment="PATH=/path/to/qwen3-tts-server/venv/bin"
+WorkingDirectory=/path/to/epub2tts_qwen_server
+Environment="PATH=/path/to/epub2tts_qwen_server/venv/bin"
 # For development:
-# ExecStart=/path/to/qwen3-tts-server/venv/bin/python server.py --host 0.0.0.0 --port 8000
+# ExecStart=/path/to/epub2tts_qwen_server/venv/bin/python server.py --host 0.0.0.0 --port 8000
 # For production (recommended):
-ExecStart=/path/to/qwen3-tts-server/venv/bin/gunicorn -w 1 -b 0.0.0.0:8000 --timeout 300 'server:create_app()'
+ExecStart=/path/to/epub2tts_qwen_server/venv/bin/gunicorn -w 1 -b 0.0.0.0:8000 --timeout 300 'server:create_app()'
 Restart=always
 RestartSec=10
 
@@ -199,9 +199,9 @@ Enable and start:
 
 ```bash
 sudo systemctl daemon-reload
-sudo systemctl enable qwen3-tts
-sudo systemctl start qwen3-tts
-sudo systemctl status qwen3-tts
+sudo systemctl enable epub2tts-qwen
+sudo systemctl start epub2tts-qwen
+sudo systemctl status epub2tts-qwen
 ```
 
 ## Running with Docker
@@ -225,18 +225,18 @@ docker-compose down
 
 ```bash
 # Build the image
-docker build -t qwen3-tts-server .
+docker build -t epub2tts_qwen_server .
 
 # Run with GPU support
 docker run -d --gpus all -p 8000:8000 \
     -v huggingface-cache:/root/.cache/huggingface \
-    --name qwen3-tts qwen3-tts-server
+    --name epub2tts-qwen epub2tts_qwen_server
 
 # View logs
-docker logs -f qwen3-tts
+docker logs -f epub2tts-qwen
 
 # Stop
-docker stop qwen3-tts && docker rm qwen3-tts
+docker stop epub2tts-qwen && docker rm epub2tts-qwen
 ```
 
 ## Production Deployment

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Qwen3-TTS Server
+epub2tts_qwen_server
 
 A REST API server for Qwen3-TTS text-to-speech synthesis.
 Designed to run on a GPU server and be called by epub2tts or other clients.
@@ -177,7 +177,7 @@ def list_languages():
 
 
 def main():
-    parser = argparse.ArgumentParser(description='Qwen3-TTS Server')
+    parser = argparse.ArgumentParser(description='epub2tts_qwen_server')
     parser.add_argument('--host', type=str, default='0.0.0.0',
                         help='Host to bind to (default: 0.0.0.0)')
     parser.add_argument('--port', type=int, default=8000,
